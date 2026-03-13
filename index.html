@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>This is from Yusuf</title>
+
+<style>
+
+body{
+margin:0;
+font-family:'Segoe UI',sans-serif;
+background:linear-gradient(135deg,#ffc0cb,#ffe4e1);
+text-align:center;
+overflow:hidden;
+color:purple;
+}
+
+.container{
+margin-top:50px;
+}
+
+h1{
+font-size:60px;
+color:#ff1493;
+text-shadow:0 0 10px white,0 0 20px pink;
+}
+
+img{
+width:250px;
+border-radius:20px;
+box-shadow:0 10px 30px rgba(0,0,0,0.3);
+margin-top:20px;
+}
+
+p{
+font-size:20px;
+max-width:600px;
+margin:auto;
+margin-top:20px;
+line-height:1.6;
+}
+
+button{
+padding:12px 25px;
+border:none;
+border-radius:20px;
+font-size:18px;
+cursor:pointer;
+margin-top:20px;
+background:#ff69b4;
+color:white;
+}
+
+button:hover{
+background:#ff1493;
+}
+
+#love{
+font-size:40px;
+color:red;
+display:none;
+margin-top:20px;
+font-weight:bold;
+}
+
+#surprise{
+display:none;
+margin-top:20px;
+font-size:22px;
+}
+
+/* floating hearts */
+
+.heart{
+position:fixed;
+bottom:-10px;
+font-size:24px;
+animation:float 8s linear infinite;
+opacity:0.7;
+}
+
+@keyframes float{
+0%{transform:translateY(0);}
+100%{transform:translateY(-100vh);}
+}
+
+/* sparkles */
+
+.sparkle{
+position:fixed;
+font-size:18px;
+animation:spark 4s infinite;
+opacity:0.8;
+}
+
+@keyframes spark{
+0%{transform:scale(0.5);}
+50%{transform:scale(1.2);}
+100%{transform:scale(0.5);}
+}
+
+/* flower explosion */
+
+.flower{
+position:fixed;
+font-size:25px;
+animation:explode 3s forwards;
+}
+
+@keyframes explode{
+0%{transform:translate(0,0);}
+100%{transform:translate(var(--x),var(--y));opacity:0;}
+}
+
+/* falling petals */
+
+.petal{
+position:fixed;
+top:-10px;
+font-size:24px;
+animation:fall linear infinite;
+opacity:0.8;
+}
+
+@keyframes fall{
+0%{transform:translateY(0) rotate(0deg);}
+100%{transform:translateY(110vh) rotate(360deg);}
+}
+
+</style>
+</head>
+
+<body>
+
+<audio autoplay loop>
+<source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+
+<h1 id="name"></h1>
+
+<img src="photo.jpg">
+
+<p>
+My love, I just want you to know that you are very special to me.
+Every time I think about you, my heart feels happy.
+Your smile brightens my day and your presence makes everything better.
+</p>
+
+<p>
+I thank God for bringing you into my life.
+No matter what happens, I will always care about you and appreciate you.
+</p>
+
+<p>
+You are not just my girlfriend, you are my happiness, my peace,
+and someone I truly value.
+</p>
+
+<p>
+I’m lucky to have you. ❤️
+</p>
+
+<button onclick="showLove()">I Love You</button>
+
+<br>
+
+<button onclick="showSurprise()">Click for a Surprise</button>
+
+<div id="love">I Love You ❤️</div>
+
+<div id="surprise">
+💌 Surprise! 💌 <br><br>
+You just opened a special little message made with kindness and appreciation.
+Sometimes a small page like this is just a reminder that someone thinks you are truly wonderful. 💖
+</div>
+
+</div>
+
+<script>
+
+/* welcome popup */
+
+window.onload=function(){
+setTimeout(function(){
+alert("Welcome Rafiat 💖\n\nThis page was made specially for you.");
+},1000)
+}
+
+/* typing title */
+
+let text="This is from Yusuf 💖";
+let i=0;
+
+function typeName(){
+if(i<text.length){
+document.getElementById("name").innerHTML+=text.charAt(i);
+i++;
+setTimeout(typeName,120);
+}
+}
+
+typeName();
+
+/* floating hearts */
+
+for(let i=0;i<20;i++){
+let heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="💖";
+heart.style.left=Math.random()*100+"%";
+heart.style.fontSize=(20+Math.random()*20)+"px";
+heart.style.animationDuration=(5+Math.random()*5)+"s";
+document.body.appendChild(heart);
+}
+
+/* sparkles */
+
+for(let i=0;i<15;i++){
+let s=document.createElement("div");
+s.className="sparkle";
+s.innerHTML="✨";
+s.style.left=Math.random()*100+"%";
+s.style.top=Math.random()*100+"%";
+document.body.appendChild(s);
+}
+
+/* falling petals */
+
+for(let i=0;i<25;i++){
+let petal=document.createElement("div");
+petal.className="petal";
+petal.innerHTML="🌸";
+petal.style.left=Math.random()*100+"%";
+petal.style.fontSize=(20+Math.random()*20)+"px";
+petal.style.animationDuration=(6+Math.random()*6)+"s";
+document.body.appendChild(petal);
+}
+
+/* love button */
+
+function showLove(){
+document.getElementById("love").style.display="block";
+
+for(let i=0;i<100;i++){
+
+let flower=document.createElement("div");
+
+flower.className="flower";
+flower.innerHTML="🌸";
+
+let x=(Math.random()*800-400)+"px";
+let y=(Math.random()*600-300)+"px";
+
+flower.style.setProperty('--x',x);
+flower.style.setProperty('--y',y);
+
+flower.style.left="50%";
+flower.style.top="50%";
+
+document.body.appendChild(flower);
+
+setTimeout(()=>flower.remove(),3000);
+
+}
+}
+
+/* surprise */
+
+function showSurprise(){
+document.getElementById("surprise").style.display="block";
+}
+
+</script>
+
+</body>
+</html>
